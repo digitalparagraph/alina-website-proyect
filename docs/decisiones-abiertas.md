@@ -6,11 +6,10 @@ Si trabajas en el proyecto y encuentras un hueco que no está aquí, añádelo c
 
 ## Huecos en el sitio ya publicado
 
-El sitio está en producción y abierto a los buscadores (ADR 013). Estos tres huecos siguen visibles en el texto, marcados como "Pendiente", y se indexan así. Ninguno impide seguir construyendo; todos urgen.
+El sitio está en producción y abierto a los buscadores (ADR 013). Estos dos huecos siguen visibles en el texto, marcados como "Pendiente", y se indexan así. Ninguno impide seguir construyendo; los dos urgen.
 
 | Qué | Dónde se ve | Quién decide |
 |---|---|---|
-| **Línea de apoyo en crisis** | `/alcance-del-servicio/`. Es el hueco urgente: es lo que le dice a alguien a dónde ir cuando el acompañamiento no alcanza | Alina |
 | **Tarifa y promoción** | `/preguntas-frecuentes/` y `/terminos-y-condiciones/` | Alina |
 | **Aviso de privacidad y términos** | Falta el responsable, el domicilio, el correo para derechos ARCO y el plazo de conservación. La LFPDPPP tiene elementos obligatorios | Revisión legal |
 

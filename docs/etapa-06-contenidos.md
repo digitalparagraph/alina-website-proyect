@@ -56,7 +56,7 @@ Más allá de si el texto le gusta, tres cosas que solo ella puede contestar:
 | `/sobre-alina/` | Escrita |
 | `/preguntas-frecuentes/` | Escrita, falta la tarifa |
 | `/agendar/` | Escrita |
-| `/alcance-del-servicio/` | Escrita, falta la línea de apoyo en crisis |
+| `/alcance-del-servicio/` | Escrita |
 | `/aviso-de-privacidad/` | Borrador, requiere revisión legal. `noindex` |
 | `/terminos-y-condiciones/` | Borrador, requiere revisión legal y tarifa. `noindex` |
 
@@ -74,7 +74,7 @@ El aviso de privacidad y los términos llevan `noindex` y un aviso visible de bo
 
 No se inventan. Un aviso de privacidad redactado a ojo en un sitio que recibe datos de salud mental es un riesgo real, y además el sitio ya promete cosas concretas sobre el manejo de esos datos que conviene que un abogado revise antes de firmarlas.
 
-En `/alcance-del-servicio/` falta la línea de apoyo en crisis para México. Es requisito antes de publicar: alguien en esa situación puede llegar a ese sitio.
+`/alcance-del-servicio/` cierra con las líneas de apoyo en crisis para México, en la sección con ancla `#crisis`: el 911, la Línea de la Vida (800 911 2000, gratuita y disponible las 24 horas, operada por la Comisión Nacional de Salud Mental y Adicciones) y el directorio Find a Helpline. El aviso del formulario en `/agendar/` repite los dos teléfonos y enlaza a esa sección. Alguien en esa situación puede llegar a cualquiera de las dos páginas.
 
 ## 9. Candado de staging
 

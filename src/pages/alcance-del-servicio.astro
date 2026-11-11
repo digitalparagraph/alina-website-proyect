@@ -67,18 +67,30 @@ import { ruta } from '../lib/rutas';
       </p>
     </section>
 
-    <section class="pila urgencia">
+    <section class="pila urgencia" id="crisis">
       <h2>Si estás en una situación de riesgo</h2>
       <p>
         Este sitio no es una vía de atención urgente. Si estás en crisis o
-        sientes que puedes hacerte daño, busca atención inmediata en los
-        servicios de emergencia de tu localidad o en una línea de apoyo en
-        salud mental.
+        sientes que puedes hacerte daño, busca atención inmediata:
       </p>
-      <p class="pendiente">
-        Pendiente: incluir aquí los datos de contacto de la línea de apoyo que
-        Alina considere adecuada para México. Requisito antes de publicar.
-      </p>
+      <ul class="lineas">
+        <li>
+          <strong>Emergencias: <a href="tel:911">911</a>.</strong> Si tu vida
+          o la de otra persona está en riesgo en este momento.
+        </li>
+        <li>
+          <strong>Línea de la Vida: <a href="tel:8009112000">800 911 2000</a>.</strong>
+          Atención gratuita y confidencial, las 24 horas, todos los días. La
+          opera la Comisión Nacional de Salud Mental y Adicciones.
+          <a href="https://www.gob.mx/lineadelavida" rel="noopener">gob.mx/lineadelavida</a>
+        </li>
+        <li>
+          <strong>Find a Helpline.</strong> Directorio de líneas de apoyo
+          gratuitas y confidenciales en México y otros países, organizado por
+          tema.
+          <a href="https://findahelpline.com/es-ES" rel="noopener">findahelpline.com</a>
+        </li>
+      </ul>
     </section>
     </div>
   </article>
@@ -86,5 +98,6 @@ import { ruta } from '../lib/rutas';
 
 <style>
   .entrada{font-size:var(--text-lg);line-height:var(--leading-normal)}
-  .urgencia{background:var(--surface-mist);padding:var(--space-6);border-left:2px solid var(--border-hairline)}
+  .urgencia{background:var(--surface-mist);padding:var(--space-6);border-left:2px solid var(--border-hairline);scroll-margin-top:var(--space-8)}
+  .lineas{max-width:var(--measure);padding-left:1.1em;display:flex;flex-direction:column;gap:var(--space-3)}
 </style>

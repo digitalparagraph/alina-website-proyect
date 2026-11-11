@@ -51,7 +51,7 @@ En producción en `alinamartinez.mx` y abierto a los buscadores (ADR 013): 18 p�
 
 Con `PUBLIC_GTM_ID` configurado se añaden Tag Manager y la banda de consentimiento (ADR 014); vacío, el sitio no manda una sola petición a terceros.
 
-El copy sigue pendiente de revisión de Alina, y cuatro páginas llevan huecos visibles marcados como "Pendiente": tarifa, política de cancelación, línea de apoyo en crisis y los datos del responsable en el aviso de privacidad.
+El copy sigue pendiente de revisión de Alina, y tres páginas llevan huecos visibles marcados como "Pendiente": tarifa, política de cancelación y los datos del responsable en el aviso de privacidad.
 
 `npm install` sobre la carpeta montada de Cowork no termina; en Windows nativo funciona normal. Verificado en navegador a 1280 y 390 px.
 
