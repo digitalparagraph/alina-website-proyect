@@ -133,4 +133,12 @@ Quedaron tres huecos reales, los tres asignados por la Etapa 2 a una página con
 
 Los tres pasaron el auditor de huella de IA. La única falla real fue un contraste falso —"lo que detiene no es la duda sobre el proceso, sino…"— que se corrigió quitando la negación: la cláusula no aportaba nada. Las dos marcas que quedan son las desviaciones ya declaradas en las secciones 2 y 3: cifras por página, que no aplica a una página de servicio, y encabezados con verbo conjugado, que aquí son deliberados.
 
-**La sección sobre evidencia deja un hueco marcado y visible.** Dice que la evidencia disponible sobre intervenciones basadas en TCC respalda el trabajo estructurado, y esa es la única afirmación del sitio que necesita referencia. La elige Alina: cuál fuente sostiene es también una declaración de su criterio profesional. Junto a la afirmación va la advertencia de la propia guía, que ningún enfoque funciona igual para todas las personas ni garantiza un resultado.
+**La sección sobre evidencia es la única del sitio que cita investigación.** El texto y las fuentes los eligió Alina: cuál fuente sostiene es también una declaración de su criterio profesional. Explica qué tipo de proceso es el que ha mostrado resultados (objetivos definidos, reflexión estructurada, estrategias concretas), cómo la metodología integra herramientas de TCC y ACT sin ser psicoterapia, y tres cifras con su fuente primaria enlazada a PubMed:
+
+| Cifra | Qué dice | Fuente |
+|---|---|---|
+| 20 estudios | Metaanálisis de ensayos aleatorizados con efectos positivos en conducta, autoeficacia y resiliencia. La población estudiada es de directivos con coaching ejecutivo | Nicolau et al., *Frontiers in Psychology*, 2023 (PMID 37333584) |
+| 25 de 28 estudios | Mejoras mantenidas o crecientes en el seguimiento posterior al coaching. Revisión sobre *health and wellness coaching* | Ahmann et al., *American Journal of Lifestyle Medicine*, 2024 (PMID 38559782) |
+| 140+ ensayos | Más de 140 ensayos aleatorizados dentro de más de 480 publicaciones sobre *health and wellness coaching* | Abu Dabrh et al., *Journal of Integrative and Complementary Medicine*, 2025 (PMID 40152886) |
+
+La sección cierra con el límite de lo que la evidencia permite afirmar: no garantiza un resultado individual ni establece una tasa universal de éxito.

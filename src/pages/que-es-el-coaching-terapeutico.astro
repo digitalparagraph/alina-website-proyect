@@ -86,26 +86,85 @@ const servicio = {
     </section>
 
     <!-- Responde "¿realmente sirve esto?", que la Etapa 2 asignó a esta página.
-         La afirmación sobre evidencia es la única del sitio que necesita
-         referencia, y por eso el hueco queda marcado y visible. -->
-    <section class="pila">
+         Es la única sección del sitio que cita investigación: cada cifra lleva
+         su fuente primaria enlazada. -->
+    <section class="pila" id="evidencia">
       <h2>Qué tan bien funciona</h2>
       <p class="medida">
-        Una conversación aislada no produce un cambio. Lo que sostiene el
-        trabajo es que sea un proceso estructurado: comprender qué mantiene un
-        patrón, poner a prueba respuestas distintas y trasladar lo trabajado a
-        situaciones reales.
+        La investigación disponible muestra que los procesos de coaching pueden
+        generar cambios reales y medibles, especialmente en variables como
+        autoeficacia, bienestar, resiliencia y cambio de conductas.
       </p>
       <p class="medida">
-        La evidencia disponible sobre intervenciones basadas en terapia
-        cognitivo conductual respalda ese trabajo estructurado sobre
-        pensamientos, emociones y conductas. Con una advertencia que conviene
-        leer completa: ningún enfoque funciona igual para todas las personas, y
-        ninguno garantiza un resultado concreto.
+        Pero no se trata simplemente de conversar sobre lo que te ocurre. Los
+        procesos que han mostrado mejores resultados utilizan objetivos
+        definidos, reflexión estructurada, estrategias concretas y
+        herramientas orientadas a facilitar cambios sostenibles.
       </p>
-      <p class="pendiente">
-        Falta la referencia que respalda lo que aquí se dice sobre la evidencia
-        en TCC. La elige Alina antes de publicar.
+      <p class="medida">
+        La metodología parte de este principio e integra el coaching con
+        herramientas de enfoques psicológicos con respaldo científico,
+        principalmente Terapia Cognitivo-Conductual (TCC) y Terapia de
+        Aceptación y Compromiso (ACT). Estas herramientas permiten trabajar de
+        manera estructurada sobre pensamientos, emociones, patrones de
+        conducta, toma de decisiones y la manera en que afrontamos las
+        situaciones que estamos viviendo.
+      </p>
+      <p class="medida">
+        No es psicoterapia ni pretende sustituirla. Es un proceso de
+        acompañamiento orientado al cambio que utiliza herramientas
+        provenientes de estos enfoques para comprender mejor lo que está
+        ocurriendo y desarrollar nuevas formas de responder.
+      </p>
+
+      <h3>Algunos datos de la investigación</h3>
+      <ul class="evidencia" role="list">
+        <li class="dato">
+          <p class="cifra"><span class="numero">20</span> estudios</p>
+          <p>
+            Un metaanálisis encontró efectos positivos del coaching en
+            distintos resultados, especialmente en conducta, autoeficacia y
+            resiliencia.
+          </p>
+          <p class="fuente">
+            <a href="https://pubmed.ncbi.nlm.nih.gov/37333584/" rel="noopener">Nicolau
+            et al., <cite>Frontiers in Psychology</cite>, 2023</a>
+          </p>
+        </li>
+        <li class="dato">
+          <p class="cifra"><span class="numero">25 de 28</span> estudios</p>
+          <p>
+            En una revisión sobre el mantenimiento de resultados, 25 estudios
+            encontraron que al menos alguna de las mejoras observadas se
+            mantenía parcial o completamente, o incluso continuaba mejorando,
+            durante el seguimiento posterior al coaching.
+          </p>
+          <p class="fuente">
+            <a href="https://pubmed.ncbi.nlm.nih.gov/38559782/" rel="noopener">Ahmann
+            et al., <cite>American Journal of Lifestyle Medicine</cite>, 2024</a>
+          </p>
+        </li>
+        <li class="dato">
+          <p class="cifra"><span class="numero">140+</span> ensayos clínicos aleatorizados</p>
+          <p>
+            La investigación sobre <i lang="en">health and wellness
+            coaching</i> ya incluye más de 140 ensayos clínicos aleatorizados
+            dentro de un conjunto de más de 480 publicaciones científicas.
+          </p>
+          <p class="fuente">
+            <a href="https://pubmed.ncbi.nlm.nih.gov/40152886/" rel="noopener">Abu
+            Dabrh et al., <cite>Journal of Integrative and Complementary
+            Medicine</cite>, 2025</a>
+          </p>
+        </li>
+      </ul>
+
+      <p class="medida">
+        La evidencia no permite garantizar un resultado individual ni
+        establecer una tasa universal de éxito para el coaching terapéutico.
+        Sí permite afirmar que el cambio que se busca en estos procesos no se
+        basa únicamente en intuición, conversación o motivación: se apoya en
+        metodologías y herramientas que han sido estudiadas científicamente.
       </p>
     </section>
 
@@ -151,4 +210,11 @@ const servicio = {
   .alcance-titulo{font-size:var(--text-h3)}
   .formato{max-width:var(--measure);padding-left:1.1em;display:flex;flex-direction:column;gap:var(--space-2)}
   .cierre{border-top:1px solid var(--border-subtle);padding-top:var(--space-6)}
+  .evidencia{list-style:none;padding:0;margin:0;display:grid;gap:var(--space-5);grid-template-columns:repeat(auto-fit,minmax(15rem,1fr))}
+  .dato{display:flex;flex-direction:column;gap:var(--space-3);background:var(--surface-mist);border-top:2px solid var(--border-brand);padding:var(--space-5)}
+  .dato p{font-size:var(--text-sm);line-height:var(--leading-normal)}
+  .dato .cifra{font-size:var(--text-sm);color:var(--text-secondary);line-height:var(--leading-snug)}
+  .numero{display:block;font-size:var(--text-h2);font-weight:var(--weight-bold);line-height:var(--leading-tight);letter-spacing:var(--tracking-tight);color:var(--text-primary)}
+  .dato .fuente{margin-top:auto;font-size:var(--text-xs);color:var(--text-secondary)}
+  .fuente cite{font-style:italic}
 </style>
