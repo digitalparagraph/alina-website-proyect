@@ -278,11 +278,27 @@ function panel_estados(): array
     return [
         'nuevo' => 'Nuevo',
         'contactado' => 'Contactado',
-        'agendado' => 'Agendado',
-        'en_proceso' => 'En proceso',
+        'agendado' => 'Oportunidad',
+        'en_proceso' => 'Cliente',
         'no_califica' => 'No califica',
         'derivado' => 'Derivado',
     ];
+}
+
+/** Cuánto lleva esperando un contacto nuevo. */
+function panel_espera(int $minutos): string
+{
+    if ($minutos < 1) {
+        return 'Acaba de llegar';
+    }
+    if ($minutos < 60) {
+        return 'Espera hace ' . $minutos . ' min';
+    }
+    if ($minutos < 1440) {
+        return 'Espera hace ' . intdiv($minutos, 60) . ' h';
+    }
+    $dias = intdiv($minutos, 1440);
+    return 'Espera hace ' . $dias . ($dias === 1 ? ' día' : ' días');
 }
 
 function panel_cabecera(string $titulo): void
@@ -328,6 +344,26 @@ function panel_cabecera(string $titulo): void
   .filtros{display:flex;gap:12px;align-items:flex-end;flex-wrap:wrap;margin:16px 0}
   .vacio{color:var(--gris);padding:24px 0}
   .pie{color:var(--gris);font-size:13px;margin-top:24px}
+  .tenue{color:var(--gris)}
+  .boton{display:inline-block;font-weight:700;text-decoration:none;color:inherit;
+    background:var(--butter);border:1px solid var(--tinta);padding:8px 14px;
+    border-radius:999px;margin-bottom:6px;white-space:nowrap}
+  td form{display:flex;flex-direction:column;gap:6px;align-items:flex-start;min-width:170px}
+  td button{padding:6px 14px}
+  /* Alina responde desde el telefono: ahi cada contacto es una tarjeta. */
+  @media (max-width:900px){
+    .contenedor{padding:16px}
+    thead{display:none}
+    table,tbody,tr,td{display:block;width:100%}
+    table{background:none}
+    tr{background:#fff;border:1px solid var(--linea);border-radius:14px;
+      padding:8px 12px;margin-bottom:16px}
+    td{padding:8px 0}
+    tr td:last-child{border-bottom:0}
+    td::before{content:attr(data-campo);display:block;font-size:12px;color:var(--gris)}
+    .boton,td button{padding:11px 18px}
+    td input,td select,td textarea{font-size:16px}
+  }
   code{background:#F1F1F0;padding:2px 6px;border-radius:4px;word-break:break-all}
 </style>
 </head>
