@@ -1,7 +1,7 @@
 # ADR 006 — Signal integrado, desactivado al lanzar y sin destino publicitario
 
 **Fecha:** 2026-09-03
-**Estado:** aceptada
+**Estado:** aceptada; los leads de formularios de Meta se rigen por el ADR 016
 **Etapa:** 3
 
 ## Contexto

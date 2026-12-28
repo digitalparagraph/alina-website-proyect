@@ -21,7 +21,7 @@
  *     el sitemap y los XML, que no tienen dónde llevar una etiqueta meta.
  *
  *  3. Copia el PHP solo si se pide con --con-php: el endpoint del formulario,
- *     el panel del CRM y el cron de retención. Requiere que exista un
+ *     el webhook de Meta, el panel del CRM y sus cron. Requiere que exista un
  *     config.php un nivel arriba del docroot: sin él, el require falla y tanto
  *     el formulario como el panel devuelven un error 500.
  *
@@ -128,9 +128,10 @@ writeFileSync(htaccess, contenido, 'utf8');
 // un nivel arriba del docroot justo por eso.
 if (conPhp) {
   copyFileSync('php/contacto.php', join(RAIZ, 'contacto.php'));
+  copyFileSync('php/meta-leads.php', join(RAIZ, 'meta-leads.php'));
   cpSync('php/panel', join(RAIZ, 'panel'), { recursive: true });
   cpSync('php/cron', join(RAIZ, 'cron'), { recursive: true });
-  hechos.push('contacto.php, panel/ y cron/ copiados');
+  hechos.push('contacto.php, meta-leads.php, panel/ y cron/ copiados');
   hechos.push('config.php NO se copia: vive arriba del docroot y se sube una sola vez');
 } else {
   hechos.push('sin PHP: el formulario mostrará error y el panel no existirá');

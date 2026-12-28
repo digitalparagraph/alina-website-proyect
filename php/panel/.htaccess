@@ -12,8 +12,8 @@ DirectoryIndex index.php
   Header set Referrer-Policy "no-referrer"
 </IfModule>
 
-# lib_panel.php no es una pantalla: se incluye desde las demas. Pedirlo por URL
+# Los lib_*.php no son pantallas: se incluyen desde las demas. Pedirlos por URL
 # no deberia devolver nada, ni siquiera un error que confirme que existe.
-<Files "lib_panel.php">
+<FilesMatch "^lib_.*\.php$">
   Require all denied
-</Files>
+</FilesMatch>

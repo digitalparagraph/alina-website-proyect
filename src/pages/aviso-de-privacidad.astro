@@ -6,6 +6,10 @@ import Base from '../layouts/Base.astro';
 // decir eso, no describir una banda que nadie va a ver.
 const gtm = (import.meta.env.PUBLIC_GTM_ID ?? '').trim() !== ''
          || (import.meta.env.PUBLIC_GA4_ID ?? '').trim() !== '';
+// Formularios nativos de Meta (ADR 016). El aviso los declara cuando operan, y
+// el envío de estados aparte, porque se enciende después.
+const metaLeads = (import.meta.env.PUBLIC_META_LEADS ?? '').trim() === 'true';
+const metaEstados = metaLeads && (import.meta.env.PUBLIC_META_ESTADOS ?? '').trim() === 'true';
 /**
  * Describe con precisión lo que el sistema hace de verdad (ADR 003 y 005) y
  * marca lo que falta. Sigue pendiente de revisión legal: la LFPDPPP tiene
@@ -59,6 +63,14 @@ const gtm = (import.meta.env.PUBLIC_GTM_ID ?? '').trim() !== ''
         por este sitio. Lo que ahí compartas —tu número telefónico incluido— no
         pasa por este sitio ni se registra en su base de datos.
       </p>
+      {metaLeads && (
+      <p>
+        Si llenas un formulario dentro de un anuncio de Facebook o Instagram, se
+        reciben y registran tu nombre, tu correo, tu número de WhatsApp, el tema
+        que elegiste de la lista y el anuncio del que vienes. Meta también
+        conserva esas respuestas, conforme a sus propias condiciones.
+      </p>
+      )}
     </section>
 
     {gtm ? (
@@ -130,9 +142,20 @@ const gtm = (import.meta.env.PUBLIC_GTM_ID ?? '').trim() !== ''
         <li>Entender de forma agregada qué páginas llevan a contacto.</li>
       </ul>
       <p>
-        Tus datos no se venden, no se comparten con terceros con fines
-        comerciales y no se utilizan para publicidad dirigida.
+        {metaEstados
+          ? 'Tus datos no se venden.'
+          : 'Tus datos no se venden, no se comparten con terceros con fines comerciales y no se utilizan para publicidad dirigida.'}
       </p>
+      {metaEstados && (
+      <p>
+        Si llegaste por un formulario de Facebook o Instagram, se informa a Meta
+        si se te contactó, si agendaste y si contrataste, para que los anuncios
+        se muestren a personas con un interés parecido. Se envía el
+        identificador que Meta asignó a tu formulario, no tu nombre, tu correo,
+        tu teléfono ni el tema que elegiste. Si escribiste por el formulario de
+        este sitio, no se informa nada a Meta.
+      </p>
+      )}
     </section>
 
     <section class="pila">
