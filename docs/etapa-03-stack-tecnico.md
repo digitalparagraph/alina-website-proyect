@@ -130,7 +130,7 @@ Definido en el ADR 005. Lo que la implementación tiene que respetar:
 
 **El campo abierto del formulario no se escribe en la base.** Viaja solo en la notificación por correo a Alina.
 
-**Estados:** `nuevo`, `contactado`, `agendado`, `en_proceso`, `no_califica`, `derivado`.
+**Estados:** `nuevo`, `contactado`, `agendado`, `en_proceso`, `no_califica`, `derivado`. El panel muestra `agendado` como Oportunidad y `en_proceso` como Cliente (ADR 016).
 
 `derivado` importa para la medición: un contacto derivado a atención especializada no es un fracaso de campaña, es el ADR 001 funcionando. Si se cuenta como pérdida, la optimización empuja en la dirección contraria a la que el posicionamiento del sitio quiere.
 

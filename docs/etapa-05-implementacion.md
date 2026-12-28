@@ -23,12 +23,15 @@ linkinator.config.json
     robots.txt.ts            Cerrado mientras el despliegue sea de revisión
 /php
   contacto.php               Endpoint del formulario
+  meta-leads.php             Webhook de los formularios de Meta
   config.example.php         Plantilla de credenciales; config.php no se versiona
   /panel                     Panel del CRM: entrar, alta, listado, motor
   /cron/retencion.php        Borrado a los 24 meses
+  /cron/meta.php             Leads perdidos, avisos y estados, cada 5 minutos
 /db
   schema.mysql.sql           Tabla de contactos
   migracion-panel.sql        Usuario del panel y registro de accesos
+  migracion-meta.sql         Leads de Meta y cola de estados
 /public
   .htaccess                  Rutas, cabeceras y caché de Apache o LiteSpeed
   /logo · /img               Assets servidos tal cual

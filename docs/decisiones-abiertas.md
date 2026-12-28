@@ -31,7 +31,7 @@ Se usa `public/logo/alina-logo.svg` tal como viene del sistema de diseño: gris 
 
 `alinamtzherrera@gmail.com`, ya configurado en el `config.php` del servidor.
 
-El remitente es `sitio@alinamartinez.mx`, que **todavía no existe como buzón**. El dominio ya trae MX a Hostinger, SPF y DMARC en `p=none`, pero enviar desde una dirección que no existe perjudica la entrega y deja los rebotes sin destino. Crear ese buzón en hPanel es el siguiente paso.
+El remitente es `sitio@alinamartinez.mx`, un buzón activo en Hostinger. El dominio trae MX a Hostinger, SPF y DMARC en `p=none`.
 
 ### Proveedor de envío de correo
 
@@ -45,7 +45,15 @@ Es la opción sin dependencias y suele bastar para el volumen de este sitio. Si 
 
 La objeción que lo tenía aplazado era sobre la calidad de la autenticación, no sobre el panel, y se atendió: segundo factor obligatorio, bloqueo por intentos, registro de accesos revisable, error único que no distingue qué falló, y un TOTP propio verificado contra los seis vectores del RFC 6238.
 
-Queda pendiente **activar el cron de retención**. Sin él, el aviso de privacidad declara un plazo de conservación que el sitio no cumple.
+Queda pendiente **el alta de Alina** en `/panel/alta.php`: no hay ningún acceso activo.
+
+### Leads de Meta en el CRM
+
+**En producción y sin conectar con Meta**, con el ADR 016. Falta configurar la aplicación de Meta y el webhook: `docs/puesta-en-marcha-crm.md`.
+
+El envío de estados a Meta va **apagado** por defecto. Lo enciende Damian, después de la revisión legal, de publicar el aviso de privacidad correspondiente y de revisar la categoría del conjunto de datos.
+
+Las opciones de "¿Qué tema buscas resolver?" son por defecto Relaciones, Crecimiento personal y Trabajo. Tienen que coincidir con las del formulario que se publique.
 
 ### Retención de datos del CRM
 

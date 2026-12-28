@@ -72,3 +72,8 @@ No las repropongas sin leer el argumento. Están en `docs/etapa-00-research-seo-
 - No se persigue "terapeuta cognitivo conductual" pese a sus 22,200 búsquedas mensuales. El motivo es de exposición, no de volumen.
 - Alina se presenta como **coach certificada con formación en terapia cognitivo conductual**. Nunca como terapeuta cognitivo conductual, psicóloga ni psicoterapeuta.
 - México es el mercado primario. Sin páginas por ciudad ni por país.
+
+
+## Estado del proyecto (ESTADO.md)
+
+Al terminar cada sesión de trabajo, actualiza `ESTADO.md` en la raíz de este proyecto (créalo si no existe) con el formato de `02 Claude Projects/_seguimiento/LEEME.md`: `estatus` (activo, en espera, pausado o terminado), `actualizado` (fecha de hoy), `siguiente paso`, la sección `## Espera tu respuesta` con cada pregunta o decisión que quede pendiente de Damian, y `## Esperando a terceros`. El asistente de seguimiento lee este archivo dos veces al día.
