@@ -1,6 +1,6 @@
 # Puesta en marcha del CRM de Alina con Claude Code
 
-Para el equipo de implementación. El código, la base y la tarea de cada 5 minutos están en producción. Falta subir el código a GitHub, dar acceso a Alina y conectar con Meta. **De las fases 2 y 3 solo faltan el alta de Alina y comprobar que los avisos lleguen a su bandeja de entrada.**
+Para el equipo de implementación. El código, la base y la tarea de cada 5 minutos están en producción, y el repositorio está al día. Falta repartir los accesos al panel y conectar con Meta. **De las fases 2 y 3 solo faltan las altas del panel y comprobar que los avisos lleguen a la bandeja de Alina.**
 
 - **Repositorio:** `digitalparagraph/alina-website-proyect`, rama `etapa/05-aplicar-kit-web`
 - **Carpeta:** `C:\Users\damia\Documents\02 Claude Projects\Alina\Alina Website`
@@ -58,7 +58,9 @@ sitio y del servidor.
 
 - Correr `node scripts/desplegar.mjs`. Hace el respaldo, la migración de la base, la subida y las pruebas en vivo. Si las pruebas fallan, restaura los archivos anteriores.
 
-**Comprobación:** `desplegar.log` termina en `LISTO`. Anotar los conteos de contactos y de accesos al panel. Si los accesos activos son 0, falta el alta de Alina en `/panel/alta.php`, con el valor de `PANEL_TOKEN_ALTA` del `config.php`; la contraseña y el código los pone ella.
+**Comprobación:** `desplegar.log` termina en `LISTO`. Anotar los conteos de contactos y de accesos al panel. Si los accesos activos son 0, falta la cuenta de arranque en `/panel/alta.php`, con el valor de `PANEL_TOKEN_ALTA` del `config.php`.
+
+La cuenta de arranque la toma la agencia, no la clienta: así el tramo que solo se puede probar con credenciales —contraseña, segundo factor e invitación— queda comprobado antes de que Alina entre. Desde esa cuenta se invita a Alina marcando «Que además pueda invitar a otras personas», para que ella no dependa de la agencia para repartir accesos. Cuando las dos cuentas estén confirmadas, se quita `PANEL_TOKEN_ALTA` de `config.php`: ya no sirve de nada y es una llave menos que cuidar.
 
 El token de `config.php` crea **la primera cuenta y ninguna más**: en cuanto esa cuenta confirma su segundo factor, esa pantalla devuelve 410. Las demás cuentas, hasta cinco, se reparten desde `/panel/usuarios.php` (ADR 017): quien tenga el permiso de invitar genera un enlace con el correo fijado, válido 72 horas y de un solo uso, y la persona invitada pone ahí su propia contraseña y su propio segundo factor. El enlace se muestra una sola vez; si se pierde, se revoca la invitación y se crea otra.
 
