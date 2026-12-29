@@ -1,20 +1,22 @@
 # Estado del proyecto
 
 estatus: activo
-actualizado: 2026-12-28
-siguiente paso: Damian toma la cuenta de arranque en /panel/alta.php con el token de config.php y desde /panel/usuarios.php invita a Alina marcando que ella también pueda invitar
+actualizado: 2026-12-29
+siguiente paso: Revisar las dos invitaciones del panel —el correo de Alina y el permiso de invitar— y seguir con la fase 3 de docs/puesta-en-marcha-crm.md
 
-El sitio está en producción en alinamartinez.mx y abierto a los buscadores. El código del CRM con los leads de Meta (ADR 016) está desplegado y versionado, con la entrada inactiva: `config.php` todavía no tiene constantes `META_*`, así que el webhook responde 404.
+El sitio está en producción en alinamartinez.mx y abierto a los buscadores. El CRM, el panel y la base están desplegados y funcionando. La entrada de los leads de Meta (ADR 016) está desplegada pero apagada: `config.php` todavía no tiene constantes `META_*`, así que `/meta-leads.php` responde 404 a propósito.
 
-El panel admite hasta cinco cuentas (ADR 017), desplegado y con la migración aplicada. La primera nace del token de `config.php` y las siguientes de una invitación que reparte alguien ya dentro desde `/panel/usuarios.php`. `panel_usuarios` está vacía: hoy no entra nadie y el token de arranque sigue abierto.
+`docs/puesta-en-marcha-crm.md` es el punto de entrada de quien continúe la implementación: dice qué está en pie, qué falta, el mensaje para pegar en Code y las fases pendientes, de la 3 a la 8.
 
-La cuenta de arranque la toma la agencia, no la clienta. Así se comprueba el tramo que no se puede probar sin credenciales —crear la cuenta, confirmar el segundo factor e invitar desde dentro— antes de que Alina lo toque, y ella recibe un panel que ya se sabe que funciona. Su invitación lleva marcado el permiso de invitar, para que no dependa de la agencia para repartir accesos.
+El panel admite hasta cinco cuentas (ADR 017). La cuenta de arranque está confirmada y con permiso de invitar; el token de `config.php` ya se cerró solo y esa pantalla devuelve 410. Hay dos invitaciones repartidas y sin usar, que caducan el 1 de enero.
 
 ## Espera tu respuesta
-- Que Damian complete el alta de arranque. El secreto del segundo factor solo se puede ver mientras no esté confirmado, así que hay que guardarlo en el gestor de contraseñas antes de escribir el código
-- Invitar después a Alina con `alinamtzherrera@gmail.com` desde `/panel/usuarios.php`, con la casilla «Que además pueda invitar a otras personas». El enlace caduca en 72 horas, se muestra una sola vez y hay que mandárselo por un medio que ya usen entre ustedes
-- Quitar `PANEL_TOKEN_ALTA` de `config.php` cuando las dos cuentas estén confirmadas: ya no sirve para nada y es una llave menos que cuidar
-- Conectar la aplicación de Meta y el webhook: docs/puesta-en-marcha-crm.md. Publicar el aviso de privacidad con `PUBLIC_META_LEADS=true` **antes** de suscribir el webhook, no después, para que ningún lead llegue sin estar declarado
+- **La invitación de Alina salió a `alina@paragraph.mx`.** El correo acordado es `alinamtzherrera@gmail.com`, y el correo va fijado en la invitación: si la usa, su cuenta queda con el buzón de la agencia y corregirlo después obliga a borrarla. Revocarla y crear otra toma un minuto
+- **Ninguna de las dos invitaciones lleva el permiso de invitar.** Para Alina eso significa depender de la agencia cada vez que haga falta un acceso, que es lo contrario de lo acordado
+- Las dos invitaciones caducan el 1 de enero a las 18:23. Después hay que crearlas de nuevo
+- Quitar `PANEL_TOKEN_ALTA` de `config.php` cuando ya no falte nadie por entrar
+- Confirmar en hPanel que las dos tareas programadas existen: `cron/meta.php` cada 5 minutos y `cron/retencion.php` a las 10:00. No se ven por SSH ni dejan log, así que es la única forma de saberlo
+- Conectar la aplicación de Meta y el webhook: fases 4 a 7. Publicar el aviso de privacidad con `PUBLIC_META_LEADS=true` **antes** de suscribir el webhook, no después, para que ningún lead llegue sin estar declarado
 - Borrar el contacto de prueba de octubre antes de entregarle el panel a Alina; hoy es la única fila de la base
 - Decidir cuándo se enciende el envío de estados a Meta, después de la revisión legal
 
@@ -22,5 +24,5 @@ La cuenta de arranque la toma la agencia, no la clienta. Así se comprueba el tr
 - Gabriela comparte las opciones finales de «¿Qué tema buscas resolver?» y el id del formulario
 - Alina revisa el copy de las 18 páginas (etapa 6)
 - Alina define la tarifa y la promoción; hoy se ven como «Pendiente» en /preguntas-frecuentes/ y /terminos-y-condiciones/
-- Revisión legal del aviso de privacidad y términos: responsable, domicilio, correo para derechos ARCO, plazo de conservación y si hay que declarar a Paragraph como encargado del tratamiento, ahora que la agencia puede tener cuenta en el panel
+- Revisión legal del aviso de privacidad y términos: responsable, domicilio, correo para derechos ARCO, plazo de conservación y si hay que declarar a Paragraph como encargado del tratamiento, ahora que la agencia tiene cuenta en el panel
 - Alina confirma los colores del logo (los hexadecimales actuales están inferidos)

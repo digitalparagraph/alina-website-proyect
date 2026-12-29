@@ -54,12 +54,14 @@ Un rechazo se documenta en el mismo PR con el motivo. No se corrige en privado.
 | Semrush | Necesario para las etapas de research y para verificar datos de demanda. Base `mx` |
 | Drive del cliente | Carpeta "Alina Martínez". Insumos crudos: logos, fotografía, material original |
 | Google Search Console | Se configura en la etapa 10. Aún no existe |
+| hPanel de Hostinger | Para el buzón, las tareas programadas y editar `config.php`. Las tareas no se ven por SSH |
+| Panel del CRM | `alinamartinez.mx/panel/`. Se entra por invitación desde `/panel/usuarios.php`, con segundo factor |
 
 ## 6. Qué no está en el repositorio
 
 **Los certificados de Alina.** Contienen CURP y cédula profesional, así que `insumos/*.PDF` está en el `.gitignore`. Los hechos verificados están en `docs/credenciales.md`, que es lo que se necesita para trabajar. Si necesitas los originales, pídelos.
 
-**El dominio y el hosting.** No existen todavía. La decisión es de la etapa 3.
+**Las claves de producción.** El `.env` de producción y el `config.php` del servidor no están en el repositorio y no se pegan en el chat. Se piden a Damian por un canal seguro. El dominio es `alinamartinez.mx` y el hosting es Hostinger (ADR 008 y 010).
 
 **El sitio anterior.** No hay. El proyecto arranca de cero, sin migración ni redirecciones que respetar.
 

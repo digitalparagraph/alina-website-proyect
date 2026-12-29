@@ -24,11 +24,11 @@ Contrástalo siempre con `docs/aprobaciones/`. Si discrepan, mandan las aprobaci
 | 2 | Estructura de contenido | Aprobada |
 | 3 | Stack técnico y configuraciones | Aprobada, revisada por el ADR 008 |
 | 4 | Sistema de diseño | Aprobada |
-| 5 | Implementación | Sitio construido, 16 páginas |
+| 5 | Implementación | Sitio construido, 18 páginas |
 | 6 | Desarrollo de contenidos | Copy escrito, 18 páginas, pendiente de revisión de Alina |
 | 7 | Revisión sobre el sitio real | No iniciada |
 | 8 | QA y pre-launch | No iniciada |
-| 9 | Deploy y medición | Desplegado en [dev.paragraph.mx/alina](https://dev.paragraph.mx/alina/), sin indexar |
+| 9 | Deploy y medición | En producción en [alinamartinez.mx](https://alinamartinez.mx), abierto a los buscadores (ADR 013). CRM y panel desplegados; falta conectar los leads de Meta |
 
 ## Documentación
 
@@ -43,7 +43,10 @@ Contrástalo siempre con `docs/aprobaciones/`. Si discrepan, mandan las aprobaci
 | [`docs/decisiones-abiertas.md`](docs/decisiones-abiertas.md) | Lo que falta definir, con su valor por defecto |
 | [`docs/insumos-requeridos.md`](docs/insumos-requeridos.md) | Qué falta del cliente |
 | [`docs/revision-tracker-paragraph.md`](docs/revision-tracker-paragraph.md) | Revisión de Signal, el tracker server-side de Paragraph |
-| `docs/decisiones/` | ADRs, incluidos el dominio (010) y el panel del CRM (011) |
+| [`docs/puesta-en-marcha-crm.md`](docs/puesta-en-marcha-crm.md) | Qué falta para terminar el CRM y cómo se hace. Punto de entrada de quien continúa la implementación |
+| [`docs/conexion-meta-leads.md`](docs/conexion-meta-leads.md) | Los pasos de Meta en detalle: aplicación, webhook, formulario |
+| [`ESTADO.md`](ESTADO.md) | Estado de la última sesión y qué espera respuesta |
+| `docs/decisiones/` | ADRs, incluidos el dominio (010), el panel del CRM (011 y 017) y los leads de Meta (016) |
 | `docs/aprobaciones/` | Registro de vistos buenos |
 
 ## Decisiones que ya no se discuten
