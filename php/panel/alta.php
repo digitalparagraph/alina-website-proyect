@@ -115,7 +115,7 @@ if ($esPost && !panel_csrf_valido($_POST['csrf'] ?? null)) {
         $error = 'Ese correo no es válido.';
     } elseif ($repetido) {
         $error = 'Ya hay una cuenta con ese correo.';
-    } elseif (panel_usuarios_cuenta() >= PANEL_USUARIOS_MAX) {
+    } elseif (panel_usuarios_cuenta($inv === null ? null : (int) $inv['id']) >= PANEL_USUARIOS_MAX) {
         $error = 'El panel ya tiene el máximo de cuentas (' . PANEL_USUARIOS_MAX . ').';
     } elseif (mb_strlen($clave) < 12) {
         $error = 'La contraseña necesita al menos 12 caracteres.';

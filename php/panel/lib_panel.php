@@ -287,10 +287,26 @@ function panel_acierto(array $u, int $paso): void
    una invitación que crea alguien ya dentro. Quien invita no elige la
    contraseña ni ve el segundo factor del invitado: solo abre la puerta. */
 
-/** Cuentas que cuentan para el tope: las vivas y las que aún pueden nacer. */
-function panel_usuarios_cuenta(): int
+/**
+ * Cuentas que ocupan plaza: las que existen más las invitaciones repartidas
+ * y sin gastar. Contar solo las existentes dejaría repartir más invitaciones
+ * de las que caben, y el tope reventaría en la cara del último invitado y no
+ * en la de quien invitó de más.
+ *
+ * `$exceptoInvitacion` es la invitación que se está gastando ahora mismo en
+ * `alta.php`: su plaza ya está reservada y contarla otra vez dejaría fuera
+ * justo al invitado que ocupa la última.
+ */
+function panel_usuarios_cuenta(?int $exceptoInvitacion = null): int
 {
-    return (int) panel_db()->query('SELECT COUNT(*) FROM panel_usuarios')->fetchColumn();
+    $pdo = panel_db();
+    $cuentas = (int) $pdo->query('SELECT COUNT(*) FROM panel_usuarios')->fetchColumn();
+    $st = $pdo->prepare(
+        'SELECT COUNT(*) FROM panel_invitaciones
+          WHERE usada_en IS NULL AND caduca_en > NOW() AND usuario_id IS NULL AND id <> ?'
+    );
+    $st->execute([$exceptoInvitacion ?? 0]);
+    return $cuentas + (int) $st->fetchColumn();
 }
 
 function panel_usuarios_confirmados(): int
