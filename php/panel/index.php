@@ -109,7 +109,7 @@ panel_cabecera('Contactos');
 ?>
 <div class="barra">
   <strong>Contactos · Alina Martínez</strong>
-  <span><?= e($yo['correo']) ?> · <a href="salir.php">Salir</a></span>
+  <span><a href="usuarios.php">Cuentas</a> · <?= e($yo['correo']) ?> · <a href="salir.php">Salir</a></span>
 </div>
 
 <div class="contenedor">

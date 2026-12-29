@@ -1,6 +1,6 @@
 <?php
 /**
- * Motor del panel del CRM. ADR 011.
+ * Motor del panel del CRM. ADR 011 y 017.
  *
  * Escrito para PHP 7.4 a propósito: en este servidor el web corre 8.3 pero el
  * CLI es 7.4, y el cron de retención comparte este archivo. Sintaxis de 7.4
@@ -24,6 +24,14 @@ const PANEL_INTENTOS_MAX   = 5;
 const PANEL_BLOQUEO_MIN    = 15;
 const PANEL_SESION_MINUTOS = 120;
 const PANEL_NOTAS_MAX      = 2000;
+
+/* Tope de cuentas (ADR 017). No es una limitación técnica: es el freno que el
+   ADR 011 puso con el TINYINT del id. Pasar de aquí es una decisión sobre
+   quién ve datos de contacto de salud mental, no un trámite. */
+const PANEL_USUARIOS_MAX     = 5;
+/* Una invitación sin usar caduca. El token viaja en la URL y las URL quedan en
+   sitios que no controlamos; que sirva para siempre sería regalar una llave. */
+const PANEL_INVITACION_HORAS = 72;
 
 /* ---------------------------------------------------------------- base ---- */
 
@@ -85,10 +93,19 @@ function panel_usuario_actual(): ?array
     }
     $_SESSION['panel_visto'] = time();
 
-    $st = panel_db()->prepare('SELECT id, correo FROM panel_usuarios WHERE id = ?');
+    // `activo` se comprueba en cada petición, no solo al entrar: apagar una
+    // cuenta tiene que echar fuera a quien ya esté dentro, no esperar a que
+    // caduque su sesión dos horas después.
+    $st = panel_db()->prepare(
+        'SELECT id, correo, puede_invitar FROM panel_usuarios WHERE id = ? AND activo = 1'
+    );
     $st->execute([(int) $_SESSION['panel_uid']]);
     $u = $st->fetch();
-    return $u === false ? null : $u;
+    if ($u === false) {
+        panel_sesion_terminar();
+        return null;
+    }
+    return $u;
 }
 
 /** Puerta de cada pantalla. Sin sesión, al login y se acabó. */
@@ -263,6 +280,71 @@ function panel_acierto(array $u, int $paso): void
     session_regenerate_id(true);          // contra fijación de sesión
     $_SESSION['panel_uid'] = (int) $u['id'];
     $_SESSION['panel_visto'] = time();
+}
+
+/* ----------------------------------------------------- cuentas e invitaciones */
+/* ADR 017. La primera cuenta nace del token de config.php; las siguientes de
+   una invitación que crea alguien ya dentro. Quien invita no elige la
+   contraseña ni ve el segundo factor del invitado: solo abre la puerta. */
+
+/** Cuentas que cuentan para el tope: las vivas y las que aún pueden nacer. */
+function panel_usuarios_cuenta(): int
+{
+    return (int) panel_db()->query('SELECT COUNT(*) FROM panel_usuarios')->fetchColumn();
+}
+
+function panel_usuarios_confirmados(): int
+{
+    return (int) panel_db()
+        ->query('SELECT COUNT(*) FROM panel_usuarios WHERE totp_activo = 1')
+        ->fetchColumn();
+}
+
+/**
+ * El token de invitación que se enseña una sola vez.
+ *
+ * En la base vive su SHA-256, nunca el token. Quien lea `panel_invitaciones`
+ * no puede usar una invitación pendiente, igual que no puede usar una
+ * contraseña por leer `clave_hash`. No lleva sal ni coste: no es un secreto
+ * que alguien elija ni que se repita, son 32 bytes aleatorios.
+ */
+function panel_invitacion_hash(string $token): string
+{
+    return hash('sha256', $token);
+}
+
+/** Crea la invitación y devuelve el token en claro. Solo se ve aquí. */
+function panel_invitacion_crear(string $correo, bool $puedeInvitar, string $porQuien): string
+{
+    $token = bin2hex(random_bytes(32));
+    $st = panel_db()->prepare(
+        'INSERT INTO panel_invitaciones
+            (token_hash, correo, puede_invitar, invitado_por, creado_en, caduca_en)
+         VALUES (?, ?, ?, ?, NOW(), DATE_ADD(NOW(), INTERVAL ? HOUR))'
+    );
+    $st->execute([
+        panel_invitacion_hash($token),
+        mb_strtolower(trim($correo)),
+        $puedeInvitar ? 1 : 0,
+        $porQuien,
+        PANEL_INVITACION_HORAS,
+    ]);
+    return $token;
+}
+
+/** La invitación de ese token si sigue sirviendo, o null. */
+function panel_invitacion_por_token(string $token): ?array
+{
+    if ($token === '') {
+        return null;
+    }
+    $st = panel_db()->prepare(
+        'SELECT * FROM panel_invitaciones
+          WHERE token_hash = ? AND usada_en IS NULL AND caduca_en > NOW()'
+    );
+    $st->execute([panel_invitacion_hash($token)]);
+    $inv = $st->fetch();
+    return $inv === false ? null : $inv;
 }
 
 /* ----------------------------------------------------------------- vista --- */

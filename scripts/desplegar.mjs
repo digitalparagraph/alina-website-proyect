@@ -94,21 +94,39 @@ decir(`    ${RESPALDO}`);
 // en producción sigue funcionando igual. Repetirla no hace nada.
 decir('4/6 Migrando la base…');
 const sql = Buffer.from(readFileSync('db/migracion-meta.sql', 'utf8')).toString('base64');
+const sqlUsuarios = Buffer.from(readFileSync('db/migracion-usuarios.sql', 'utf8')).toString('base64');
 const migrar = `<?php
 require '${BASE}/config.php';
+$partir = function ($b64) {
+  $limpio = preg_replace('/^\\s*--.*$/m', '', base64_decode($b64));
+  return array_values(array_filter(array_map('trim', explode(';', $limpio))));
+};
 try {
   $p = new PDO(DSN, DB_USUARIO, DB_CLAVE, [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION]);
   $columnas = $p->query("SELECT COUNT(*) FROM information_schema.COLUMNS WHERE TABLE_SCHEMA = DATABASE()
     AND TABLE_NAME = 'contactos' AND COLUMN_NAME IN ('canal','telefono','tema','meta_lead_id','avisado_en')")->fetchColumn();
-  $limpio = preg_replace('/^\\s*--.*$/m', '', base64_decode('${sql}'));
-  $sentencias = array_values(array_filter(array_map('trim', explode(';', $limpio))));
+  $sentencias = $partir('${sql}');
   if ((int) $columnas === 0) { $p->exec($sentencias[0]); echo "columnas agregadas\\n"; }
   elseif ((int) $columnas === 5) { echo "columnas ya estaban\\n"; }
   else { fwrite(STDERR, "columnas a medias: $columnas de 5\\n"); exit(1); }
   $p->exec($sentencias[1]);
   $p->query('SELECT 1 FROM meta_eventos LIMIT 1');
+
+  // Cuentas del panel (ADR 017). Misma forma: la primera sentencia agrega
+  // columnas y no se puede repetir, las otras tres sí.
+  $cuentas = $p->query("SELECT COUNT(*) FROM information_schema.COLUMNS WHERE TABLE_SCHEMA = DATABASE()
+    AND TABLE_NAME = 'panel_usuarios' AND COLUMN_NAME IN ('activo','puede_invitar','invitado_por')")->fetchColumn();
+  $su = $partir('${sqlUsuarios}');
+  if ((int) $cuentas === 0) { $p->exec($su[0]); echo "columnas de cuentas agregadas\\n"; }
+  elseif ((int) $cuentas === 3) { echo "columnas de cuentas ya estaban\\n"; }
+  else { fwrite(STDERR, "columnas de cuentas a medias: $cuentas de 3\\n"); exit(1); }
+  $p->exec($su[1]);
+  $p->exec($su[2]);
+  $p->exec($su[3]);
+  $p->query('SELECT 1 FROM panel_invitaciones LIMIT 1');
+
   echo 'contactos en la base: ', $p->query('SELECT COUNT(*) FROM contactos')->fetchColumn(), "\\n";
-  echo 'accesos al panel activos: ', $p->query('SELECT COUNT(*) FROM panel_usuarios WHERE totp_activo = 1')->fetchColumn(), "\\n";
+  echo 'accesos al panel activos: ', $p->query('SELECT COUNT(*) FROM panel_usuarios WHERE totp_activo = 1 AND activo = 1')->fetchColumn(), "\\n";
 } catch (Throwable $e) { fwrite(STDERR, get_class($e) . ': ' . $e->getMessage() . "\\n"); exit(1); }
 `;
 for (const l of exigir(remoto(php, migrar), 'La migración falló. El sitio no se tocó.').split('\n')) decir(`    ${l}`);

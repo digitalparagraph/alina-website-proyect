@@ -36,6 +36,13 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST') {
             password_verify($clave, '$2y$10$jKEW0e4BLdwuGPnX5QjprOkUCyxM3nUYl1ejJAoHmh1eMe79bzkJ2');
             panel_registrar($correo, 'clave_mal');
             $error = 'No se pudo entrar. Revisa los datos.';
+        } elseif (empty($u['activo'])) {
+            // Cuenta apagada (ADR 017). Se gasta el verify igual que con un
+            // correo inexistente: quien pruebe no debe poder distinguir entre
+            // "no existe" y "existe pero está apagada".
+            password_verify($clave, (string) $u['clave_hash']);
+            panel_registrar($u['correo'], 'inactivo');
+            $error = 'No se pudo entrar. Revisa los datos.';
         } elseif (panel_esta_bloqueado($u)) {
             panel_registrar($u['correo'], 'bloqueado');
             $error = 'Demasiados intentos. Espera ' . PANEL_BLOQUEO_MIN . ' minutos.';

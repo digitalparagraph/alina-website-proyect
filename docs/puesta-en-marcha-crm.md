@@ -60,6 +60,8 @@ sitio y del servidor.
 
 **Comprobación:** `desplegar.log` termina en `LISTO`. Anotar los conteos de contactos y de accesos al panel. Si los accesos activos son 0, falta el alta de Alina en `/panel/alta.php`, con el valor de `PANEL_TOKEN_ALTA` del `config.php`; la contraseña y el código los pone ella.
 
+El token de `config.php` crea **la primera cuenta y ninguna más**: en cuanto esa cuenta confirma su segundo factor, esa pantalla devuelve 410. Las demás cuentas, hasta cinco, se reparten desde `/panel/usuarios.php` (ADR 017): quien tenga el permiso de invitar genera un enlace con el correo fijado, válido 72 horas y de un solo uso, y la persona invitada pone ahí su propia contraseña y su propio segundo factor. El enlace se muestra una sola vez; si se pierde, se revoca la invitación y se crea otra.
+
 ### 3. Buzón y tarea programada — una persona, en hPanel
 
 - El buzón `sitio@alinamartinez.mx` existe y es el remitente de los avisos.

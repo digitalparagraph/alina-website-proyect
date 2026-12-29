@@ -42,13 +42,21 @@ $st = $pdo->prepare(
 $st->execute([ACCESOS_MESES]);
 $accesos = $st->rowCount();
 
+/* Invitaciones al panel que nadie usó y ya caducaron (ADR 017). Solo las que
+   no llegaron a crear cuenta: las que sí la crearon se borran con ella desde
+   la pantalla de cuentas, para no dejar un alta a medias sin forma de limpiar. */
+$invitaciones = $pdo->exec(
+    'DELETE FROM panel_invitaciones WHERE caduca_en < NOW() AND usada_en IS NULL AND usuario_id IS NULL'
+);
+
 $quedan = (int) $pdo->query('SELECT COUNT(*) FROM contactos')->fetchColumn();
 
 printf(
-    "[%s] retencion: %d contacto(s) y %d acceso(s) borrados. Quedan %d contactos.%s",
+    "[%s] retencion: %d contacto(s), %d acceso(s) y %d invitacion(es) borrados. Quedan %d contactos.%s",
     date('Y-m-d H:i:s'),
     $contactos,
     $accesos,
+    (int) $invitaciones,
     $quedan,
     PHP_EOL
 );
