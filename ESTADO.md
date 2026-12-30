@@ -1,8 +1,8 @@
 # Estado del proyecto
 
 estatus: activo
-actualizado: 2026-12-29
-siguiente paso: Revisar las dos invitaciones del panel —el correo de Alina y el permiso de invitar— y seguir con la fase 3 de docs/puesta-en-marcha-crm.md
+actualizado: 2026-12-30
+siguiente paso: Revisar las dos invitaciones del panel —el correo de Alina y el permiso de invitar— y seguir con la fase 3 de docs/puesta-en-marcha-crm.md. Para entregarle el proyecto a alguien más, mandarle docs/prompt-de-arranque.md y avisarle que la rama es etapa/05-aplicar-kit-web
 
 El sitio está en producción en alinamartinez.mx y abierto a los buscadores. El CRM, el panel y la base están desplegados y funcionando. La entrada de los leads de Meta (ADR 016) está desplegada pero apagada: `config.php` todavía no tiene constantes `META_*`, así que `/meta-leads.php` responde 404 a propósito.
 
@@ -10,7 +10,11 @@ El sitio está en producción en alinamartinez.mx y abierto a los buscadores. El
 
 El panel admite hasta cinco cuentas (ADR 017). La cuenta de arranque está confirmada y con permiso de invitar; el token de `config.php` ya se cerró solo y esa pantalla devuelve 410. Hay dos invitaciones repartidas y sin usar, que caducan el 1 de enero.
 
+Quien retome el proyecto entra por `ESTADO.md`, `docs/como-retomar-el-proyecto.md` y `docs/prompt-de-arranque.md`, y por `docs/puesta-en-marcha-crm.md` si le toca el CRM. Los cuatro describen el estado vigente.
+
 ## Espera tu respuesta
+- **`main` se quedó 29 commits atrás** y es la rama que se abre por defecto al clonar. Quien descargue el repositorio sin saberlo verá una foto vieja: el sitio en `dev.paragraph.mx`, sin CRM y sin instructivos. Mientras no se baje el trabajo a `main` con un PR, hay que avisar a mano que la rama es `etapa/05-aplicar-kit-web`
+- **Las aprobaciones de las etapas 2, 3, 5 y 6 no están registradas** en `docs/aprobaciones/`, aunque las cuatro se ejecutaron y están publicadas. El marco pide un visto bueno escrito por etapa; hoy solo están la 0, la 1 y la 4. Decidir si se registran con fecha de hoy o se dan por cerradas de otra forma
 - **La invitación de Alina salió a `alina@paragraph.mx`.** El correo acordado es `alinamtzherrera@gmail.com`, y el correo va fijado en la invitación: si la usa, su cuenta queda con el buzón de la agencia y corregirlo después obliga a borrarla. Revocarla y crear otra toma un minuto
 - **Ninguna de las dos invitaciones lleva el permiso de invitar.** Para Alina eso significa depender de la agencia cada vez que haga falta un acceso, que es lo contrario de lo acordado
 - Las dos invitaciones caducan el 1 de enero a las 18:23. Después hay que crearlas de nuevo

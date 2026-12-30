@@ -1,6 +1,6 @@
 # Etapa 5 — Implementación
 
-Las dieciséis páginas del mapa de sitio están construidas y compilando. El contenido provisional queda marcado como tal en la propia página.
+Las dieciocho páginas del mapa de sitio están construidas, compilando y en producción. El contenido provisional queda marcado como tal en la propia página.
 
 ## 1. Lo que está en pie
 
@@ -17,7 +17,7 @@ linkinator.config.json
     Figura.astro             Ilustración de marca, solo /sobre-alina/
     /schema                  JSON-LD
   /styles                    tokens.css y base.css
-  /pages                     Las dieciséis páginas
+  /pages                     Las dieciocho páginas
     index.astro
     temas/[slug].astro       Plantilla de tema, ocho bloques
     robots.txt.ts            Cerrado mientras el despliegue sea de revisión
@@ -136,7 +136,7 @@ Sin la variable, el respaldo es `http://localhost:4321` en la raíz. El CI de lo
 
 ### El sitio puede ir en una subcarpeta
 
-Hoy la revisión corre en `dev.paragraph.mx/alina` y la producción irá a la raíz de su propio dominio. Por eso ninguna ruta interna está escrita a mano: todas pasan por `ruta()` de `src/lib/rutas.ts`, que las prefija con el `base`. Mover el sitio es cambiar una variable, no repasar dieciséis páginas.
+El sitio vive en la raíz de `alinamartinez.mx`, y antes corrió en un subdirectorio de revisión. Por eso ninguna ruta interna está escrita a mano: todas pasan por `ruta()` de `src/lib/rutas.ts`, que las prefija con el `base`. Mover el sitio es cambiar una variable, no repasar dieciocho páginas.
 
 Dos consecuencias de servir en subcarpeta que no son evidentes:
 

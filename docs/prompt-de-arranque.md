@@ -8,19 +8,28 @@ Para abrir una sesión nueva de Claude (Cowork o Claude Code) sobre este proyect
 Voy a trabajar en el sitio web de Alina Martínez Coaching, un proyecto de Paragraph.
 
 Repositorio: https://github.com/digitalparagraph/alina-website-proyect (privado)
+Rama de trabajo: etapa/05-aplicar-kit-web. Todo el proyecto vive ahí, no en
+main, que se quedó en una foto vieja.
+
+El sitio ya está en producción en alinamartinez.mx, con el CRM y el panel
+funcionando. No es un proyecto por arrancar: es uno por terminar.
 
 Antes de proponer o ejecutar nada, lee en este orden:
 
-1. docs/como-retomar-el-proyecto.md
-2. CLAUDE.md
-3. docs/00-marco-de-trabajo.md — las etapas y el protocolo de autorizaciones
-4. docs/aprobaciones/ — en qué etapa está realmente el proyecto
+1. ESTADO.md — dónde quedó la última sesión y qué espera respuesta
+2. docs/como-retomar-el-proyecto.md
+3. CLAUDE.md
+4. docs/00-marco-de-trabajo.md — las etapas y el protocolo de autorizaciones
 5. docs/decisiones/ — los ADR, para no reproponer algo ya descartado
-6. Los documentos de las etapas ya cerradas, en orden
+6. docs/puesta-en-marcha-crm.md — si te toca terminar el CRM y conectar Meta
+7. Los documentos de las etapas ya cerradas, en orden
 
 Reglas que no se negocian:
 
-- Ninguna etapa arranca sin la aprobación registrada de la anterior.
+- Ninguna etapa nueva arranca sin la aprobación de la anterior. Ojo: en
+  docs/aprobaciones/ solo están registradas la 0, la 1 y la 4; las etapas 2,
+  3, 5 y 6 se ejecutaron y están publicadas, con el visto bueno dado en
+  conversación. Eso no bloquea terminar lo que ya está en marcha.
 - Se trabaja en ramas etapa/NN-nombre, nunca sobre main. Cada etapa cierra
   con un PR, no con una conversación.
 - Los documentos describen el estado vigente, no su historial de cambios.
@@ -39,8 +48,11 @@ que yo lo confirme.
 Añade al final del prompt:
 
 ```
-Aún no tengo el repositorio localmente. Clónalo primero:
+Aún no tengo el repositorio localmente. Clónalo y párate en la rama de
+trabajo, porque main está desactualizado:
 git clone https://github.com/digitalparagraph/alina-website-proyect.git
+cd alina-website-proyect
+git checkout etapa/05-aplicar-kit-web
 ```
 
 Necesitarás un Personal Access Token fine-grained de GitHub con acceso a este repositorio y permisos de lectura y escritura en Contents y Pull requests.

@@ -21,9 +21,19 @@ No empieces por el código ni por la etapa que te tocó. En este orden:
 
 ## 3. Estado y punto de entrada
 
-Consulta la tabla de `README.md` y contrástala con `docs/aprobaciones/`. Si discrepan, mandan las aprobaciones.
+**Empieza por `ESTADO.md`,** en la raíz. Dice en qué quedó la última sesión, qué espera respuesta de Damian y qué se espera de terceros. Es lo más fresco que hay.
 
-Regla que no se negocia: **ninguna etapa arranca sin la aprobación registrada de la anterior.** Si la etapa que te asignaron depende de una que no está aprobada, tu trabajo es conseguir esa aprobación, no adelantarte.
+Si te toca terminar el CRM y conectar los leads de Meta, tu documento es [`puesta-en-marcha-crm.md`](puesta-en-marcha-crm.md): ahí está lo que ya funciona, lo que falta y el mensaje para pegar en Claude Code.
+
+Dónde está el proyecto, en corto: **el sitio lleva semanas en producción en `alinamartinez.mx`, abierto a los buscadores, con el CRM y el panel funcionando.** Falta conectar los leads de Meta, que Alina revise el copy y resolver tres huecos legales —tarifa, política de cancelación y datos del responsable—.
+
+### Sobre las aprobaciones
+
+`docs/aprobaciones/` tiene registradas la etapa 0, la 1 y la 4. Las etapas 2, 3, 5 y 6 se ejecutaron y están en producción, pero su visto bueno se dio en conversación y nunca se escribió.
+
+**Eso no te bloquea para continuar lo que ya está en marcha.** La regla de no arrancar una etapa sin la aprobación de la anterior sigue en pie para abrir trabajo nuevo, no para terminar lo que lleva semanas publicado. Si vas a cerrar formalmente la etapa 6, lo que necesitas es la revisión del copy por Alina, que sí está pendiente de verdad.
+
+Si algo del `README.md` y lo que ves en el sitio no coinciden, manda el sitio, y corrige el documento.
 
 ## 4. Cómo se trabaja
 

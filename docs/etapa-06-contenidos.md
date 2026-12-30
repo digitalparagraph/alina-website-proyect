@@ -1,6 +1,6 @@
 # Etapa 6 — Desarrollo de contenidos
 
-Quince páginas escritas y compilando. Pendientes de revisión de Alina, y dos de revisión legal.
+Dieciocho páginas escritas, compilando y publicadas. Pendientes de revisión de Alina, y dos de revisión legal.
 
 ## 1. Cómo se produce el copy
 
